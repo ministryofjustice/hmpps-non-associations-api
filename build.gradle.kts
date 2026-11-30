@@ -14,6 +14,8 @@ plugins {
 extra["httpcore5.version"] = "5.4.3"
 // The HMPPS plugin pins OpenTelemetry below the CVE-2026-118259 fix.
 extra["opentelemetry.version"] = "1.68.0"
+// Spring Boot 4.2.0 still manages pgJDBC 42.7.14.
+extra["postgresql.version"] = "42.7.15"
 
 configurations {
   testImplementation { exclude(group = "org.junit.vintage") }
