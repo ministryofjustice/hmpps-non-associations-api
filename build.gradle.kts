@@ -4,13 +4,16 @@ import uk.gov.justice.digital.hmpps.gradle.PortForwardRedisTask
 import uk.gov.justice.digital.hmpps.gradle.RevealSecretsTask
 
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
   kotlin("plugin.jpa") version "2.4.21"
   kotlin("plugin.spring") version "2.4.21"
   idea
   id("org.springdoc.openapi-gradle-plugin") version "2.1.0"
 }
 
+// Spring Boot 4.2.0 manages JAXB 4.0.9, which predates the CVE-2026-92877 fix.
+extra["glassfish-jaxb.version"] = "4.0.10"
+extra["jakarta-xml-bind.version"] = "4.0.6"
 extra["httpcore5.version"] = "5.4.3"
 // The HMPPS plugin pins OpenTelemetry below the CVE-2026-118259 fix.
 extra["opentelemetry.version"] = "1.68.0"
